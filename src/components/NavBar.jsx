@@ -27,7 +27,7 @@ export default function NavBar({ totalCartItems }) {
               strokeLinecap="round"
             />
           </svg>
-          DUMMY STORE
+          Nexus Mart
         </Link>
         <div className="nav-links">
           <Link to="/admin" className="admin-link">
@@ -49,7 +49,7 @@ export default function NavBar({ totalCartItems }) {
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
             </svg>
             <span>
-            Cart: <span style={{ color: "#4f46e5" }}>{totalCartItems}</span>
+              Cart: <span style={{ color: "#4f46e5" }}>{totalCartItems}</span>
             </span>
           </Link>
         </div>

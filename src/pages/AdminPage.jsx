@@ -13,6 +13,7 @@ function AdminPage() {
     description: "",
     thumbnail: "",
   });
+  const [productToDelete, setProductToDelete] = useState(null);
 
   async function fetchProducts() {
     try {
@@ -35,16 +36,23 @@ function AdminPage() {
     fetchProducts();
   }, []);
 
-  async function handleDelete(id) {
-    if (!window.confirm("Delete this item?")) return;
-    try {
-      const { error } = await supabase.from("products").delete().eq("id", id);
-      if (error) throw error;
-      setProducts(products.filter((p) => p.id !== id));
-    } catch (err) {
-      alert("Error: " + err.message);
-    }
+async function confirmDelete() {
+  if (!productToDelete) return;
+
+  try {
+    const { error } = await supabase
+      .from("products")
+      .delete()
+      .eq("id", productToDelete.id);
+
+    if (error) throw error;
+
+    setProducts(products.filter((p) => p.id !== productToDelete.id));
+    setProductToDelete(null); 
+  } catch (err) {
+    alert("Error: " + err.message);
   }
+}
 
   function handleOpenCreate() {
     setEditingProduct(null);
@@ -196,6 +204,32 @@ function AdminPage() {
         </div>
       )}
 
+      {productToDelete && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h3 className="modal-title" style={{ color: "#e63946" }}>
+              Delete Record
+            </h3>
+            <p style={{ margin: "15px 0", color: "#4a4a4a" }}>
+              Are you sure you want to delete{" "}
+              <strong>{productToDelete.title}</strong>?
+            </p>
+            <div className="form-actions">
+              <button
+                type="button"
+                onClick={() => setProductToDelete(null)}
+                className="btn-secondary"
+              >
+                Cancel
+              </button>
+              <button onClick={confirmDelete} className="btn-danger">
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div className="loading-spinner">Loading rows...</div>
       ) : (
@@ -237,7 +271,7 @@ function AdminPage() {
                       Edit
                     </button>
                     <button
-                      onClick={() => handleDelete(product.id)}
+                      onClick={() => setProductToDelete(product)}
                       className="btn-danger"
                     >
                       Delete

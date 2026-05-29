@@ -13,11 +13,12 @@ function HomePage({ addToCart }) {
   const categories = [
     "All",
     "smartphones",
+    "beauty",
     "laptops",
     "fragrances",
-    "skincare",
       "home-decoration",
     "furniture",
+    "sunglasses",
     "tops",
     "womens-dresses",
     "womens-shoes",
@@ -41,9 +42,9 @@ function HomePage({ addToCart }) {
 //       .insert(productsToInsert);
 
 //     if (error) throw error;
-//     console.log(`Successfully inserted ${productsToInsert.length} products!`);
-//   } catch (err) {
-//     console.error("Error seeding data:", err);
+//     console.log(`Successfully inserted ${productsToInsert.length} products`);
+//   } catch (error) {
+//     console.error(error);
 //   }
 // }
 
